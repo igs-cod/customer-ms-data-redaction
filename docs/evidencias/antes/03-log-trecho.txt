@@ -1,0 +1,9 @@
+﻿2026-12-15T22:02:09.159-03:00  WARN 15020 --- [nio-8081-exec-8] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+2026-12-15T22:02:09.160-03:00  WARN 15020 --- [nio-8081-exec-8] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "uk_customer_cpf"
+  Detalhe: Key (cpf)=(52998224725) already exists.
+2026-12-15T22:02:09.160-03:00  WARN 15020 --- [nio-8081-exec-8] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "uk_customer_cpf"
+  Detalhe: Key (cpf)=(52998224725) already exists.
+Modificando o arquivo para deploy automatico
+2026-12-15T22:02:09.184-03:00 ERROR 15020 --- [nio-8081-exec-8] b.e.c.c.service.CustomerService          : m=save, error to try save customer with cpf = 52998224725 
+
+> Task :bootRun FAILED
