@@ -23,24 +23,31 @@ public class Customer extends BaseEntity{
     @Setter(AccessLevel.NONE)
     private Long id;
 
+    @ToString.Exclude
     @Column(name = "name", nullable = false)
     private String name;
 
+    @ToString.Exclude
     @Column(name = "cpf", unique = true, nullable = false)
     private String cpf;
 
+    @ToString.Exclude
     @Column(name = "email", unique = true, nullable = false)
     private String email;
 
+    @ToString.Exclude
     @Column(name = "phone_number", unique = true, nullable = false)
     private String phoneNumber;
 
+    @ToString.Exclude
     @OneToOne(cascade = CascadeType.ALL)
     private Address address;
 
+    @ToString.Exclude
     @Column(name = "registration_id", unique = true)
     private String registrationId;
 
+    @ToString.Exclude
     @Column(name = "keycloak_id", unique = true)
     private String keycloakId;
 

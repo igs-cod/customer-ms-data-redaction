@@ -21,15 +21,19 @@ public class Address extends BaseEntity{
     @Setter(AccessLevel.NONE)
     private Long id;
 
+    @ToString.Exclude
     @Column(name = "street", nullable = false)
     private String street;
 
+    @ToString.Exclude
     @Column(name = "number", nullable = false)
     private String number;
 
+    @ToString.Exclude
     @Column(name = "district", nullable = false)
     private String district;
 
+    @ToString.Exclude
     @Column(name = "city", nullable = false)
     private String city;
 }

@@ -1,5 +1,6 @@
 package br.edu.catolica.customer_ms.dto;
 
+import br.edu.catolica.customer_ms.utils.Redactor;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -29,4 +30,12 @@ public record CustomerDTO(
       @Size(min = 11, max = 11, message = "O número do telefone deve conter 11 dígitos")
       String phoneNumber,
       AddressDTO address) {
+
+      @Override
+      public String toString() {
+            return "CustomerDTO[name=***, email=" + Redactor.email(email)
+                    + ", cpf=" + Redactor.cpf(cpf)
+                    + ", phoneNumber=" + Redactor.phone(phoneNumber)
+                    + ", address=" + address + "]";
+      }
 }

@@ -9,4 +9,12 @@ public record KeycloakProperties(
         String clientId,
         String clientSecret
 ) {
+
+    @Override
+    public String toString() {
+        return "KeycloakProperties[baseUrl=" + baseUrl
+                + ", realm=" + realm
+                + ", clientId=" + clientId
+                + ", clientSecret=***]";
+    }
 }
