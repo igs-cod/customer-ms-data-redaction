@@ -1,0 +1,19 @@
+1. Por que mascarar na saída e não no banco?
+
+o banco precisa do dado real pra funcionar. A redaction é pra esconder o dado onde ele aparece em log/resposta, sem estragar o valor original que o sistema usa.
+
+2. Por que a Tarefa 4 sozinha não foi suficiente?
+
+Porque mesmo o nosso código mascarando o log e devolvendo erro genérico, o Hibernate/JDBC registra o erro por conta própria, e a mensagem do Postgres vinha com o Detail mostrando o CPF completo. 
+
+3. O show-sql: true expõe os dados? E o org.hibernate.orm.jdbc.bind em TRACE?
+
+O show-sql só mostra o sql , então não mostra os valores . Já o jdbc.bind em trace mostra os parâmetros ligados no ?, aí sim vazaria CPF, e-mail, telefone etc.
+
+4. Dizer “este CPF já está cadastrado” revela algo? Qual o risco e a alternativa?
+
+Revela que aquele CPF existe na base, então dá pra ficar testando CPFs e descobrir quem é cliente. 
+
+5. Qual desvantagem do logServerErrorDetail=false pra quem investiga erro em produção?
+
+Você perde o detalhe do erro do banco ,o que dificulta achar a causa. O jeito é compensar com logs seguros da aplicação
