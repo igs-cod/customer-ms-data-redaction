@@ -1,0 +1,78 @@
+server:
+  servlet:
+    context-path: /customer-app
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:customer_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:admin}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    fail-on-missing-locations: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/delivery-app}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/delivery-app/protocol/openid-connect/certs}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:9092}
+    admin:
+      auto-create: true
+      close-timeout: 10s
+      fail-fast: false
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        # Garante que o tipo da classe seja enviado no cabeçalho da mensagem
+        spring.json.add.type.headers: true
+        # Token enviado no header __TypeId__ (mesmo token no consumer do seller-ms)
+
+        spring.json.type.mapping: >-
+          orderCreated: br.edu.catolica.customer_ms.dto.OrderCreatedEventDTO
+    consumer:
+      group-id: customer-ms
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.json.use.type.headers: true
+        spring.json.value.default.type: br.edu.catolica.customer_ms.dto.OrderResponseDTO
+        spring.json.trusted.packages: br.edu.catolica.customer_ms
+
+
+        spring.json.type.mapping: >-
+          orderResponse: br.edu.catolica.customer_ms.dto.OrderResponseDTO,
+          orderStatusUpdated: br.edu.catolica.customer_ms.dto.OrderStatusUpdateDTO
+
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+keycloak:
+  base-url: ${KEYCLOAK_BASE_URL:http://localhost:8180}
+  realm: delivery-app
+  client-id: delivery-registration
+  client-secret: ${KEYCLOAK_CLIENT_SECRET}
+
+
+seller-service:
+  menu:
+    url: http://${SELLER_SERVICE_HOST:localhost}:${SELLER_SERVICE_PORT:8082}/seller-app/api/v1/seller
+
+
